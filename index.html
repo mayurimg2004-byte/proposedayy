@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Amy ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Romantic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Playfair Display', serif;
+  color:white;
+
+  /* LOVE AESTHETIC BACKGROUND */
+  background:
+    url("https://i.imgur.com/Q9BGTuy.png"),
+    radial-gradient(circle at top left, #ffd1dc, transparent 55%),
+    radial-gradient(circle at bottom right, #ff9a9e, transparent 55%),
+    linear-gradient(135deg, #ff758f, #ff4d6d, #ffb3c6);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Floating aesthetic emojis */
+.floats span{
+  position:absolute;
+  bottom:-30px;
+  font-size:1.6rem;
+  animation: floatUp 7s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0); opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-120vh); opacity:0;}
+}
+
+/* SLIDES */
+.slide{
+  display:none;
+  height:100vh;
+  width:100%;
+  padding:30px;
+  text-align:center;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  backdrop-filter: blur(2px);
+}
+
+.slide.active{
+  display:flex;
+}
+
+/* TEXT */
+.big{
+  font-size:2.8rem;
+  font-weight:800;
+  text-shadow:0 6px 20px rgba(0,0,0,0.35);
+}
+
+.cursive{
+  font-family:'Dancing Script', cursive;
+  font-size:3.6rem;
+  margin-bottom:10px;
+}
+
+/* BUTTONS */
+.buttons{
+  margin-top:40px;
+  position:relative;
+}
+
+button{
+  padding:14px 38px;
+  font-size:1.2rem;
+  font-weight:700;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+}
+
+.yes{
+  background:white;
+  color:#ff4d6d;
+}
+
+.no{
+  background:transparent;
+  color:white;
+  border:2px solid white;
+  position:absolute;
+  left:150px;
+}
+
+/* BONK */
+.bonk{
+  font-size:3.2rem;
+  animation:shake 0.4s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-10px);}
+  50%{transform:translateX(10px);}
+  75%{transform:translateX(-10px);}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating love vibes -->
+<div class="floats">
+  <span style="left:10%;">💖</span>
+  <span style="left:25%;">🌸</span>
+  <span style="left:40%;">💋</span>
+  <span style="left:55%;">🌹</span>
+  <span style="left:70%;">💞</span>
+  <span style="left:85%;">💐</span>
+</div>
+
+<!-- SLIDES -->
+<div class="slide active">
+  <div class="big">I don’t want perfect.</div>
+</div>
+
+<div class="slide">
+  <div class="cursive">🍰</div>
+  <div class="big">I want you.</div>
+</div>
+
+<div class="slide">
+  <div class="big">Today.</div>
+</div>
+
+<div class="slide">
+  <div class="big">Tomorrow.</div>
+</div>
+
+<div class="slide">
+  <div class="big">Always.</div>
+</div>
+
+<div class="slide" id="proposal">
+  <div class="big">Will you be mine, Amy? 💍</div>
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">YES 💖</button>
+    <button class="no" id="noBtn">NO 😏</button>
+  </div>
+</div>
+
+<div class="slide" id="bonk">
+  <div class="bonk">👊💥</div>
+  <div class="big">Wrong choice 😌</div>
+</div>
+
+<div class="slide" id="final">
+  <div class="cursive">Forever ♾️</div>
+  <div class="big">Mrs Amit always love you❤️</div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+let locked = false; // prevents logic bug after YES
+
+// Tap anywhere → next slide
+document.addEventListener('click', (e)=>{
+  if(e.target.tagName === 'BUTTON') return;
+  if(locked) return;
+
+  if(current < slides.length - 1){
+    slides[current].classList.remove('active');
+    current++;
+    slides[current].classList.add('active');
+  }
+});
+
+// NO button escapes
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseenter', ()=>{
+  if(locked) return;
+  noBtn.style.transform =
+    `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+});
+
+// If NO clicked
+noBtn.addEventListener('click', ()=>{
+  if(locked) return;
+
+  slides[current].classList.remove('active');
+  document.getElementById('bonk').classList.add('active');
+
+  setTimeout(()=>{
+    document.getElementById('bonk').classList.remove('active');
+    slides[current].classList.add('active');
+  },1200);
+});
+
+// YES = FINAL LOCK
+function yesClick(){
+  locked = true;
+  slides[current].classList.remove('active');
+  document.getElementById('final').classList.add('active');
+}
+</script>
+
+</body>
+</html>
